@@ -9,15 +9,17 @@ Deploy in <strong>30 seconds</strong> — Say goodbye to endless scrolling, only
 <a href="https://trendradar.sandev.cc/en/" title="TrendRadar Official Website"><strong>🌐 Official Website</strong></a> · <a href="https://trendradar.sandev.cc/en/docs/quick-start/" title="TrendRadar Docs"><strong>📖 Documentation</strong></a> · <a href="https://trendradar.sandev.cc/en/docs/self-hosted-sources/" title="Self-hosted news sources with AI"><strong>AI Self-Hosted Sources</strong></a>
 
 <a href="https://trendshift.io/repositories/14726?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-14726" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14726/monthly" alt="sansan0%2FTrendRadar | Trendshift" width="250" height="55"/></a>
+<a href="https://www.star-history.com/?type=date&repos=sansan0%2Ftrendradar" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=sansan0/trendradar&theme=dark" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=sansan0/trendradar" width="196" height="55" /></picture></a>
 
 [![GitHub Stars](https://img.shields.io/github/stars/sansan0/TrendRadar?style=flat-square&logo=github&color=yellow)](https://github.com/sansan0/TrendRadar/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/sansan0/TrendRadar?style=flat-square&logo=github&color=blue)](https://github.com/sansan0/TrendRadar/network/members)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v6.11.0-blue.svg)](https://github.com/sansan0/TrendRadar)
-[![MCP](https://img.shields.io/badge/MCP-v4.1.1-green.svg)](https://github.com/sansan0/TrendRadar)
+[![Version](https://img.shields.io/badge/version-v6.12.0-blue.svg)](https://github.com/sansan0/TrendRadar)
+[![MCP](https://img.shields.io/badge/MCP-v4.2.0-green.svg)](https://github.com/sansan0/TrendRadar)
 [![Docker Pulls](https://img.shields.io/docker/pulls/wantcat/trendradar?style=flat-square&logo=docker&logoColor=white&label=TrendRadar%20Pulls&color=2496ED)](https://hub.docker.com/r/wantcat/trendradar)
 [![Docker Pulls](https://img.shields.io/docker/pulls/wantcat/trendradar-mcp?style=flat-square&logo=docker&logoColor=white&label=MCP%20Pulls&color=2496ED)](https://hub.docker.com/r/wantcat/trendradar-mcp)
 [![RSS](https://img.shields.io/badge/RSS-Feed_Support-orange.svg?style=flat-square&logo=rss&logoColor=white)](#rss-feed-support-v450-new)
+[![Web Search](https://img.shields.io/badge/Web_Search-Scheduled_Tracking-F59E0B.svg?style=flat-square)](#web-search-support-v6120-new)
 [![AI Translation](https://img.shields.io/badge/AI-Multi--Language-purple.svg?style=flat-square)](#ai-multi-language-translation-v520-new)
 [![MCP Support](https://img.shields.io/badge/MCP-AI_Analysis-FF6B6B?style=flat-square&logo=ai&logoColor=white)](#-mcp-clients)
 [![AI Analysis Push](https://img.shields.io/badge/AI-Analysis_Push-FF6B6B?style=flat-square&logo=openai&logoColor=white)](#ai-analysis-push-v500-new)
@@ -142,12 +144,6 @@ After communication, the author indicated no concerns about server pressure, but
 
 ## 🪄 Sponsors
 
-> **[ApiSmart](https://www.apismart.ai/)** provides a unified AI model API with intelligent routing, automatic failover, and pay-as-you-go billing. Access multiple models through compatible interfaces for trend analysis, content generation, and automated workflows, simplifying AI integration.
-
-<a href="https://www.apismart.ai/"><img src="_image/banner-apismart.webp" alt="ApiSmart unified AI model API for text, images, and video, with intelligent routing and pay-as-you-go billing" width="100%"></a>
-
-<br>
-
 > **[DeepSider API](https://www.deepsiderapi.com/?utm_source=trendradar)** provides unified access to leading AI models, including GPT, Claude, Gemini, and DeepSeek, through a single API key. It uses official channels from major providers, with no account pools or reverse-engineered APIs. Pay-as-you-go billing and real-time usage monitoring make it easy to add AI to your automated workflows.
 
 <a href="https://www.deepsiderapi.com/?utm_source=trendradar"><img src="_image/banner-deepsider.webp" alt="DeepSider API: one API key connects leading AI models worldwide; official channels from major providers, with no account pools or reverse-engineered APIs" width="100%"></a>
@@ -197,12 +193,12 @@ This contributes to the sustainable maintenance of the project and the growth of
 <a href="https://ocr.sandev.cc/en/"><img src="_image/sanframe-icon.webp" alt="SanFrame" width="72" height="72"></a>
 </td>
 <td align="left">
-<strong>A workspace for your clipboard and collected content</strong><br>
-Keep text, screenshots, and file references on your computer, organized with tags, groups, and search. Capture and annotate scrolling screenshots, extract text with offline OCR, and process PDFs in batches, or connect models to recognize tables and formulas.
+<strong>A workspace for your clipboard and collected material</strong><br>
+Keep everyday screenshots, copied text, and file references locally on your computer with automatic source-app tags, mixed-type groups across images, text, and files, notes, highlighted search snippets, and related records. Includes frozen/scrolling capture with annotation, offline OCR, batch PDF recognition, and optional models for tables and formulas.
 <br><br>
-Use the built-in assistant or connect an AI app through MCP to find material, save discussion notes, and group, tag, and pin records. You control what AI can access and change.
+Mirror selected records and images one-way to a Markdown folder for tools like Obsidian. Use the built-in AI assistant or external MCP clients to search material and organize mixed-type groups, tags, and pins—while you control access scope, permissions, and local privacy (block private records or share redacted text only).
 <br><br>
-Transfer and sync content between Windows and macOS computers on your local network, with rules you choose. Exchange text, images, and files with the Android companion app. Free to use, with no account required.
+Pair Windows and macOS computers once to reconnect automatically on your local network with rule-based selective sync, and exchange text, images, and files with the SanFrame Transfer Android app. All features are free to use, with no account required.
 <br><br>
 <a href="https://ocr.sandev.cc/en/"><strong>Explore SanFrame →</strong></a>
 </td>
@@ -217,6 +213,24 @@ Transfer and sync content between Windows and macOS computers on your local netw
 - **Tip**: Check [Changelog] to understand specific [Features]
 
 
+### 2026/11/21 - v6.12.0
+
+- **New 3rd Data Source — Scheduled Web Search**: Beyond trending hotlists and RSS feeds, TrendRadar can now actively search the web on your schedule for specific topics (policies, company news, open-source releases, official announcements). Results appear in a dedicated Web Search section without being filtered out by `frequency_words.txt` or AI filtering
+- **Quality & Relevance Filtering Funnel**: Powered by DeepSeek Search API by default (with an extensible multi-provider architecture), filtering wide recalls by relevance score (`min_score`), site authority (`min_authority`), freshness window, per-topic display cap, and cross-day deduplication — plus optional `smart` mode to distill plain-language prompts into crisp search queries (cached daily)
+- **Full Pipeline & Visual Editor Integration**: Web Search integrates with all push channels (Feishu, DingTalk, WeWork, Telegram, Email, etc.), adds a dedicated "Web Search Topic Insights" section to AI analysis, supports per-period toggling in `timeline.yaml`, and adds visual editing for `web_search` and `search_queries.txt` in the web editor
+- **Modern Minimalist HTML Report & Rank Timeline Popover**: Redesigned every section into crisp neutral cards with unified outline SVG icons (zero emojis); hover or click any hotlist rank pill to view an inverted-Y rank-change sparkline chart and timestamp breakdown (including off-list gaps); added glassmorphic header metric tooltips, click-to-jump navigation, and a frosted floating dock with reading-progress ring and clickable shortcuts panel
+- **Email-Safe HTML Sanitization**: Automatically strips scripts, dead buttons, and interactive overlays before emailing (reducing email size by ~70%+ to stay safely below Gmail's 102KB clipping limit) while expanding every topic and section vertically
+
+### 2026/11/21 - mcp-v4.2.0
+
+- **4 New Web Search MCP Tools**: AI clients can query saved web search results (`get_latest_web_search`), search historical web findings (`search_web_history`), check web search status (`get_web_search_status`), and run on-demand live searches (`live_web_search`)
+- **DeepSeek Fetch for Article Reading**: `read_article` now supports DeepSeek Fetch to retrieve clean Markdown bodies directly from search results or news URLs
+- **Config Resource & Remote Sync**: Added the `config://search-queries` MCP resource and extended remote storage sync to cover `search/{date}.db`
+
+
+<details>
+<summary>👉 Click to expand: <strong>Historical Updates</strong></summary>
+
 ### 2026/10/13 - v6.11.0
 
 - **Chinese and English Configuration Editing**: Switch the visual editor between Chinese and English and use English configuration templates to set application options, keywords, and schedules in your preferred language
@@ -230,10 +244,6 @@ Transfer and sync content between Windows and macOS computers on your local netw
 - **Smart batch splitting**: Long messages auto-split per channel byte limits (Feishu 30KB, DingTalk 20KB, etc.), reads config from config.yaml
 - **Fixed channel detection**: ntfy no longer falsely reported as "configured" due to default server URL
 - **Code reuse**: Batch utilities now imported from trendradar core instead of duplicated
-
-
-<details>
-<summary>👉 Click to expand: <strong>Historical Updates</strong></summary>
 
 ### 2026/06/19 - v6.10.0
 
@@ -987,9 +997,23 @@ Supports RSS/Atom feed crawling, keyword-based grouping and statistics (consiste
 
 > 💡 RSS uses the same `frequency_words.txt` for keyword filtering as trending
 
+### **Web Search Support** (v6.12.0 New)
+
+As TrendRadar's **third data source** alongside hotlists and RSS feeds, Web Search works like a personal research assistant that checks the open web on schedule for specific topics you care about (regulations, company updates, open-source releases, official announcements):
+
+- **Dedicated Display, Never Over-Filtered**: Because you explicitly choose each search topic, results appear in their own "Web Search" section and **bypass `frequency_words.txt` and AI filtering**
+- **Simple Blank-Line Syntax**: Write topics in `config/search_queries.txt` separated by a blank line; supports handy modifiers like `site:gov.cn` (restrict to official sites), `-site:` (block domains), `!word` (exclude words), `@N` (item cap), and `~Nd` (freshness window)
+- **Built-In Quality Funnel**: Fetches wide results and narrows them down by relevance score (`min_score`), site authority (`min_authority`), per-topic count cap (`max_items_per_topic`), and cross-day deduplication
+- **Plain-Language Smart Queries**: Set `query_mode: "smart"` to write natural-language prompts — AI distills them into crisp search queries and caches them daily to avoid extra calls
+- **Independent Scheduling & AI Synthesis**: Toggle `search` per time period in `timeline.yaml`, automatically include findings in AI analysis ("Web Search Topic Insights"), or run TrendRadar in **Web-Search-only mode**
+
+> 💡 For step-by-step setup, see [Configuration Guide - Let TrendRadar search the web on a schedule](#13-let-trendradar-search-the-web-on-a-schedule)
+
 ### **Visual Configuration Editor**
 
-A web-based graphical configuration interface — no need to manually edit YAML files. Complete all configuration changes and exports through simple forms.
+In Guided mode, try changing one news source or keyword and copy the corresponding file into your project. Return to the same browser to resume that step. Open **Changes & restore** to compare your edits with the bundled defaults.
+
+Pro mode lets you edit all seven files side by side, including the main settings, timeline, keyword rules, search topics and three AI text files. Select a field or text section in the source to locate its form control. Edits in the form update the source.
 
 Switch between Chinese and English and use English configuration templates to set application options, keywords, and schedules in your preferred language.
 
@@ -1018,8 +1042,8 @@ Switch between Chinese and English and use English configuration templates to se
 
 | Feature | Description | Default |
 |---------|-------------|---------|
-| **Scheduling System** | Per-day-of-week scheduling: assign different time periods, push modes, and AI analysis strategies to each day (Mon–Sun). **Each period can independently set its filter method (keyword/AI) and interest focus**, enabling different content at different times. 5 built-in presets (always_on / morning_evening / office_hours / night_owl / custom), or define your own. Supports weekday vs weekend differentiation, cross-midnight periods, per-period once-only dedup, and overlap conflict detection (v6.0.0 + v6.5.0) | morning_evening |
-| **Content Order Configuration** | Use `display.region_order` to adjust display order of all regions (hotlist, new items, RSS, standalone, AI analysis); use `display.regions` to toggle each region on/off (v5.2.0) | See config |
+| **Scheduling System** | Per-day-of-week scheduling: assign different time periods, push modes, web search switches, and AI analysis strategies to each day (Mon–Sun). **Each period can independently set its filter method (keyword/AI) and interest focus**, enabling different content at different times. 5 built-in presets (always_on / morning_evening / office_hours / night_owl / custom), or define your own. Supports weekday vs weekend differentiation, cross-midnight periods, per-period once-only dedup, and overlap conflict detection (v6.0.0 + v6.5.0 + v6.12.0) | morning_evening |
+| **Content Order Configuration** | Use `display.region_order` to adjust display order of all regions (hotlist, RSS, web search, new items, standalone, AI analysis); use `display.regions` to toggle each region on/off (v5.2.0 + v6.12.0) | See config |
 | **Display Mode Switch** | `keyword`=group by keyword, `platform`=group by platform (v4.6.0 new) | keyword |
 
 > 💡 For detailed configuration, see [Configuration Guide - Report Configuration](#7-report-configuration) and [Configuration Guide - Scheduling System](#8-when-will-i-receive-pushes)
@@ -1106,18 +1130,18 @@ ai_translation:
 
 > ⚠️ Some international media content may involve sensitive topics that AI models might refuse to translate. Please filter subscription sources based on your actual needs
 
-### **HTML Report Browser Enhancement** (v6.6.0 New)
+### **HTML Report Browser Enhancement & Email Compatibility** (v6.6.0 New · v6.12.0 Overhaul)
 
-Open the pushed HTML report in a browser to unlock an enhanced experience (email clients are unaffected):
+Open the generated HTML report in a browser for a calm minimalist layout and rich micro-interactions (while emails receive a dedicated clean edition):
 
-- **Widescreen Mode**: Auto-switches to 1200px wide layout on desktop, making full use of screen space
-- **Tab Navigation**: Both keyword groups and standalone sections support Tab switching — no more endless scrolling
-- **Dark Mode**: One-click dark theme toggle with automatic preference persistence
-- **Live Search**: Press `/` to open the search box and instantly filter news titles
-- **One-Click Copy**: Hover over a news number to copy the title and link
-- **Keyboard Shortcuts**: `W` widescreen, `D` dark mode, `/` search, `?` view all shortcuts
+- **Unified Minimalist Design & Zero Emojis**: Clean hairline-bordered white cards with subtle semantic badges across Hotlist, RSS, Web Search, Standalone, New Items, and AI Analysis in both light and dark modes
+- **Rank-Change Sparkline & Timestamp Popover**: Hover or click any hotlist rank pill to inspect its inverted-Y rank history chart and per-timestamp changes (including off-list gaps)
+- **Header Metric Tooltips & Click-to-Jump**: Hover top-bar stats for breakdowns across all three data sources and click to jump directly to any section
+- **Widescreen & Segmented Section Navigation**: Auto-switches to 1200px wide layout on desktop with smooth sliding section switcher and per-group tabs
+- **Fast Reading & One-Click Copy**: Press `/` to filter titles and snippets live; copy items from hotlist numbers, RSS cards, search query chips, or AI insight blocks; frosted floating dock includes a live reading-progress ring and clickable shortcuts panel (`W`, `D`, `/`, `?`)
+- **Email-Safe Sanitization**: Automatically strips scripts, interactive controls, and overlays before sending emails (~70%+ smaller, well below Gmail's 102KB clipping limit) while expanding all topics vertically
 
-> 💡 All enhancements are built on progressive enhancement — email clients still show the original 600px layout with zero regression
+> 💡 Local browser reports keep full interactivity while email pushes stay lightweight and clean with zero broken buttons
 
 ### **Flexible Storage Architecture (v4.0.0 Major Update)**
 
@@ -3506,19 +3530,85 @@ Think the AI sounds too official? You can modify its prompt to change its style 
 
 </details>
 
+### 13. Let TrendRadar search the web on a schedule
+
+<details id="web-search-config">
+<summary>👉 Click to expand: <strong>Enable Scheduled Web Search (v6.12.0 New)</strong></summary>
+<br>
+
+#### When is Web Search useful?
+
+- **Hotlists** tell you what everyone is talking about, **RSS** follows fixed feeds, and **Web Search** acts like a research assistant that periodically searches the open web for specific niches (government policies, company releases, open-source launches).
+- Results appear in their own **Web Search** section and are **not filtered** by `frequency_words.txt` or AI filtering.
+
+#### 3 Steps to Enable
+
+**Step 1: Set up an API Key**
+
+Uses the **DeepSeek native Web Search API** by default (extensible to additional providers):
+- If you already configured a DeepSeek `AI_API_KEY`, **Web Search reuses it automatically**.
+- To use a separate key, set `WEB_SEARCH_API_KEY` (or `DEEPSEEK_API_KEY`) in GitHub Secrets / `.env` (or `web_search.providers.deepseek.api_key` in `config/config.yaml`).
+
+**Step 2: Add topics to `config/search_queries.txt`**
+
+Leave a blank line between topics (also editable in the visual config editor):
+
+```txt
+[GLOBAL_FILTER]
+clickbait
+-site:example-spam.com
+
+[SEARCH_TOPICS]
+
+[AI Policy & Regulation]
+AI infrastructure regulation policy latest update
+AI compute subsidy pilot policy
+@8
+~7d
+
+[Official Low-Altitude Policy]
+low altitude economy policy site:gov.cn
+@5
+~14d
+
+DeepSeek new open source model release
+```
+
+> 💡 **Quick syntax**: `[Topic Name]` sets a display title; `site:domain` limits to one site; `-site:domain` blocks a site; `!word` excludes matching results; `@N` caps items per topic; `~Nd` limits freshness to the last N days (`~0d` = unlimited).
+
+**Step 3: Turn it on in `config/config.yaml`**
+
+```yaml
+web_search:
+  enabled: true                   # Or set env var WEB_SEARCH_ENABLED=true
+  provider: "deepseek"
+  query_mode: "direct"            # direct = search as written | smart = AI distills long prompts (cached daily)
+  fetch_count: 20                 # Wide recall per query (same per-request cost on DeepSeek)
+  max_items_per_topic: 8          # Final display cap per topic after filtering
+  min_score: 0.45                 # Relevance threshold (0-1, higher = stricter)
+  min_authority: 0                # Site authority threshold (-1 any, 0 normal, 3 authoritative, 4 official)
+  freshness_days: 7               # Only keep pages from the last 7 days
+  dedup_days: 7                   # Avoid repeating the same URL across 7 days
+```
+
+> 💡 **Tips**: Control which time slots run Web Search via `search: true/false` in `config/timeline.yaml`; keep `ai_analysis.include_web_search: true` to get automatic "Web Search Topic Insights"; you can even disable `platforms` and `rss` to run TrendRadar purely as a scheduled web search tracker.
+
+</details>
+
 <br>
 
 ## ✨ AI Analysis
 
-TrendRadar v3.0.0 added **MCP (Model Context Protocol)** based AI analysis feature, allowing natural language conversations with news data for deep analysis.
+TrendRadar v3.0.0 added **MCP (Model Context Protocol)** based AI analysis feature, allowing natural language conversations with news data for deep analysis. **Starting with mcp-v4.2.0, MCP also supports historical web search queries, on-demand live web search, and DeepSeek Fetch article reading** (31 MCP tools & 5 config resources).
 
 
 ### ⚠️ Important Notice Before Use
 
 
-**Critical: AI features require local news data support**
+**Local News Data + Optional Live Web Search**
 
-AI analysis **does not** query real-time online data directly, but analyzes **locally accumulated news data** (stored in the `output` folder)
+- Hotlist and RSS analysis queries your **locally accumulated news data** stored under `output/` (`news/`, `rss/`, and `search/` SQLite databases);
+- When a DeepSeek API Key is configured, your AI client can also run on-demand web searches via `live_web_search` and fetch full Markdown article content via `read_article` (DeepSeek Fetch).
 
 
 #### Usage Instructions:
@@ -3895,7 +3985,13 @@ Any client supporting Model Context Protocol can connect to TrendRadar:
 
 ## Star History
 
-[![Star History Chart](https://star-history.dera.page/svg?repos=sansan0/TrendRadar)](https://star-history.dera.page/#sansan0/TrendRadar)
+<a href="https://www.star-history.com/?type=date&repos=sansan0%2Ftrendradar">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=sansan0/trendradar&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=sansan0/trendradar&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=sansan0/trendradar&type=date&legend=top-left" />
+ </picture>
+</a>
 
 <br>
 

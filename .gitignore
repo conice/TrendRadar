@@ -1,0 +1,30 @@
+# Python 字节码与构建产物
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 本地环境变量与密钥
+.env
+.env.*
+!.env.example
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 本地临时文件
+*.tmp
+*.log
+
+# 注意：output/ 目录（去重数据库）为仓库既有跟踪内容，勿整体忽略

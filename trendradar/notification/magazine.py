@@ -25,7 +25,7 @@ from trendradar.utils.time import (
 
 
 RULE = "━━━━━━━━━━━━━━━━━━━━━━━━"
-DEFAULT_REGION_ORDER = ["hotlist", "rss", "new_items", "standalone", "ai_analysis"]
+DEFAULT_REGION_ORDER = ["hotlist", "rss", "web_search", "new_items", "standalone", "ai_analysis"]
 
 _EMOJI_RE = re.compile(
     "[\U0001f000-\U0001faff\U00002600-\U000027bf\ufe0f\u200d\u2b50\u2b06\u2b07]"
@@ -427,6 +427,83 @@ def _rss_new_blocks(rss_new_items: List[Dict], fmt: _Format) -> List[_Block]:
     return blocks
 
 
+def _search_item_text(
+    fmt: _Format,
+    item: Dict,
+    index: int,
+    show_snippet: bool = False,
+) -> str:
+    """渲染单条联网搜索结果：主标题 + 来源/时间元信息 + 可选摘要。
+
+    搜索结果条目字段（title, url, source_name, time_display, snippet, authority）
+    与 _title_line 期望的结构兼容，因此复用其标题/元信息排版。
+    """
+    line = _title_line(fmt, item, index=index)
+    meta_parts = [line.meta] if line.meta else []
+    authority = item.get("authority")
+    if isinstance(authority, (int, float)) and authority >= 3:
+        meta_parts.append(fmt.muted("权威"))
+    if meta_parts:
+        line = _Line(line.headline, " · ".join(meta_parts), line.indent)
+
+    text = _render_line(line)
+    if show_snippet:
+        snippet = clean_title(item.get("snippet") or "")
+        if snippet:
+            if len(snippet) > 80:
+                snippet = snippet[:77].rstrip() + "..."
+            text += f"\n{' ' * line.indent}{fmt.muted(snippet)}"
+    return text
+
+
+def _search_blocks(
+    search_items: List[Dict],
+    fmt: _Format,
+    show_snippet: bool = False,
+) -> List[_Block]:
+    """联网搜索结果区块（按搜索主题分组，与订阅精选同构）。"""
+    blocks: List[_Block] = []
+    column = 0
+
+    for stat in search_items:
+        titles = stat.get("titles", [])
+        if not titles:
+            continue
+        column += 1
+        word = stat.get("word") or stat.get("query") or "未命名主题"
+        heading = f"{column:02d} ｜ {fmt.escape(str(word))}"
+        group = f"{fmt.bold(heading)}\n{fmt.muted(f'共 {len(titles)} 条。')}"
+
+        for index, item in enumerate(titles, 1):
+            line = _search_item_text(fmt, item, index, show_snippet=show_snippet)
+            if index == 1:
+                blocks.append(_Block(f"{group}\n\n{line}", group))
+            else:
+                blocks.append(_Block(line, group))
+
+    return blocks
+
+
+def _search_new_blocks(
+    search_new_items: List[Dict],
+    fmt: _Format,
+    show_snippet: bool = False,
+) -> List[_Block]:
+    """联网搜索本次新增区块（与订阅速递同构，按 url/标题去重）。"""
+    blocks: List[_Block] = []
+    seen = set()
+
+    for stat in search_new_items:
+        for item in stat.get("titles", []):
+            key = item.get("url") or item.get("title")
+            if key in seen:
+                continue
+            seen.add(key)
+            blocks.append(_Block(_search_item_text(fmt, item, 1, show_snippet=show_snippet)))
+
+    return blocks
+
+
 def _standalone_blocks(
     standalone_data: Dict,
     fmt: _Format,
@@ -606,6 +683,9 @@ def render_magazine_batches(
     rank_threshold: int = 10,
     report_type: str = "热点分析报告",
     show_new_section: bool = True,
+    search_items: Optional[List[Dict]] = None,
+    search_new_items: Optional[List[Dict]] = None,
+    show_search_snippet: bool = False,
     **_,
 ) -> List[str]:
     """生成杂志风格的推送批次。"""
@@ -636,6 +716,19 @@ def render_magazine_batches(
                     rss_blocks[0].text = f"{section}\n\n{rss_blocks[0].text}"
                     blocks.extend(rss_blocks)
 
+        elif region == "web_search":
+            if search_items:
+                section = fmt.section(
+                    "搜 索 观 察",
+                    sum(len(stat.get("titles", [])) for stat in search_items),
+                )
+                search_blocks = _search_blocks(
+                    search_items, fmt, show_snippet=show_search_snippet
+                )
+                if search_blocks:
+                    search_blocks[0].text = f"{section}\n\n{search_blocks[0].text}"
+                    blocks.extend(search_blocks)
+
         elif region == "new_items":
             if show_new_section:
                 new_titles = report_data.get("new_titles", [])
@@ -653,6 +746,16 @@ def render_magazine_batches(
                     section = fmt.section("订 阅 速 递", count)
                     rss_new_blocks[0].text = f"{section}\n\n{rss_new_blocks[0].text}"
                     blocks.extend(rss_new_blocks)
+
+                search_new_blocks = _search_new_blocks(
+                    search_new_items or [], fmt, show_snippet=show_search_snippet
+                )
+                if search_new_blocks:
+                    section = fmt.section("搜 索 速 递", len(search_new_blocks))
+                    search_new_blocks[0].text = (
+                        f"{section}\n\n{search_new_blocks[0].text}"
+                    )
+                    blocks.extend(search_new_blocks)
 
         elif region == "standalone":
             if standalone_data:

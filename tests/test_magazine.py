@@ -39,6 +39,35 @@ def _report_data():
     }
 
 
+def _search_item(index: int, authority=None, snippet: str = "") -> dict:
+    return {
+        "title": f"搜索结果 {index}",
+        "url": f"https://search.example.com/{index}",
+        "source_name": "搜索来源",
+        "time_display": "11:20",
+        "snippet": snippet,
+        "authority": authority,
+        "is_new": True,
+    }
+
+
+def _search_items() -> list:
+    return [
+        {
+            "topic_id": "t1",
+            "word": "低空经济政策",
+            "count": 2,
+            "titles": [_search_item(1, authority=3), _search_item(2, authority=1)],
+        },
+        {
+            "topic_id": "t2",
+            "word": "国产大模型",
+            "count": 1,
+            "titles": [_search_item(3)],
+        },
+    ]
+
+
 class MagazineRenderTests(unittest.TestCase):
     def _render(self, channel="telegram", max_bytes=900, ai_content=None):
         return render_magazine_batches(
@@ -86,6 +115,85 @@ class MagazineRenderTests(unittest.TestCase):
         )
         for emoji in ("✨", "🔥", "📌", "🆕", "📊", "⚠️"):
             self.assertNotIn(emoji, content)
+
+    def _render_with_search(self, **kwargs):
+        kwargs.setdefault("search_items", _search_items())
+        return render_magazine_batches(
+            _report_data(),
+            format_type="telegram",
+            max_bytes=19000,
+            mode="current",
+            get_time_func=lambda: datetime(2026, 11, 20, 12, 33),
+            **kwargs,
+        )
+
+    def test_search_section_renders_topics(self):
+        content = "\n".join(self._render_with_search())
+        self.assertIn("搜 索 观 察", content)
+        self.assertIn("低空经济政策", content)
+        self.assertIn("国产大模型", content)
+        self.assertIn("搜索来源", content)
+        self.assertIn("11:20", content)
+        self.assertIn("权威", content)
+
+    def test_search_section_absent_without_items(self):
+        content = "\n".join(self._render(max_bytes=19000))
+        self.assertNotIn("搜 索 观 察", content)
+        self.assertNotIn("搜 索 速 递", content)
+
+    def test_search_snippet_only_when_enabled(self):
+        snippet = "这是一段用于验证摘要开关的搜索结果正文"
+        items = [
+            {
+                "topic_id": "t1",
+                "word": "主题",
+                "count": 1,
+                "titles": [_search_item(1, snippet=snippet)],
+            }
+        ]
+        off = "\n".join(self._render_with_search(search_items=items))
+        on = "\n".join(
+            self._render_with_search(search_items=items, show_search_snippet=True)
+        )
+        self.assertNotIn(snippet, off)
+        self.assertIn(snippet, on)
+
+    def test_search_new_section_renders_and_dedups(self):
+        duplicated = _search_item(7)
+        content = "\n".join(
+            self._render_with_search(
+                search_new_items=[
+                    {"topic_id": "t1", "word": "主题", "titles": [duplicated]},
+                    {"topic_id": "t2", "word": "主题二", "titles": [duplicated]},
+                ]
+            )
+        )
+        self.assertIn("搜 索 速 递", content)
+        self.assertEqual(content.count("搜索结果 7"), 1)
+
+    def test_search_section_respects_byte_limit(self):
+        batches = render_magazine_batches(
+            _report_data(),
+            format_type="telegram",
+            max_bytes=900,
+            mode="current",
+            get_time_func=lambda: datetime(2026, 11, 20, 12, 33),
+            search_items=_search_items(),
+        )
+        self.assertGreater(len(batches), 1)
+        for batch in batches:
+            self.assertLessEqual(len(batch.encode("utf-8")), 900)
+
+    def test_search_section_follows_region_order(self):
+        content = "\n".join(
+            self._render_with_search(
+                region_order=["web_search", "hotlist"],
+            )
+        )
+        self.assertLess(
+            content.index("搜 索 观 察"),
+            content.index("01 ｜ 关键词0"),
+        )
 
 
 if __name__ == "__main__":
