@@ -144,19 +144,19 @@ rss:
     - id: "guardian-world"
       name: "Guardian · World"
       url: "https://www.theguardian.com/world/rss"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "politico-politics"
       name: "Politico · Politics"
       url: "https://rss.politico.com/politics-news.xml"
-      enabled: true
+      enabled: false
       # max_age_days: 0
 
     # 商业·创投
     - id: "ftchinese"
       name: "FT 中文网"
       url: "https://www.ftchinese.com/rss/news"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "stratechery"
       name: "Stratechery"
@@ -186,12 +186,12 @@ rss:
     - id: "crunchbase-news"
       name: "Crunchbase News"
       url: "https://news.crunchbase.com/feed/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "ycombinator"
       name: "Y Combinator Blog"
       url: "https://www.ycombinator.com/blog/rss"
-      enabled: true
+      enabled: false
       # max_age_days: 0
 
     # 科技·数码
@@ -199,7 +199,7 @@ rss:
       name: "少数派"
       url: "https://sspai.com/feed"
       enabled: true
-      max_age_days: 0
+      # max_age_days: 0
     - id: "solidot"
       name: "奇客Solidot"
       url: "https://www.solidot.org/index.rss"
@@ -223,13 +223,13 @@ rss:
     - id: "chaping"
       name: "差评"
       url: "https://www.thexpin.com/feed"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "appinn"
       name: "小众软件"
       url: "https://feeds.appinn.com/appinns/"
-      enabled: true
-      max_age_days: 0
+      enabled: false
+      # max_age_days: 0
     - id: "techcrunch"
       name: "TechCrunch"
       url: "https://techcrunch.com/feed/"
@@ -238,17 +238,17 @@ rss:
     - id: "infoq"
       name: "InfoQ"
       url: "https://feed.infoq.com/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "zaihuapd"
       name: "科技圈在花频道"
       url: "https://rsshub.gujiakai.top/telegram/channel/zaihuapd"
       enabled: true
-      max_age_days: 0
+      # max_age_days: 0
     - id: "howtogeek"
       name: "How-To Geek"
       url: "https://feeds.howtogeek.com/HowToGeek"
-      enabled: true
+      enabled: false
       # max_age_days: 0
 
     # 人工智能
@@ -295,7 +295,7 @@ rss:
     - id: "leiphone"
       name: "雷峰网"
       url: "https://www.leiphone.com/feed"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "sebastian-raschka"
       name: "Sebastian Raschka"
@@ -305,7 +305,7 @@ rss:
     - id: "fast-ai"
       name: "fast.ai"
       url: "https://www.fast.ai/index.xml"
-      enabled: true
+      enabled: false
       # max_age_days: 0
 
     # 编程·开源
@@ -313,7 +313,7 @@ rss:
       name: "阮一峰的网络日志"
       url: "https://www.ruanyifeng.com/blog/atom.xml"
       enabled: true
-      max_age_days: 0
+      # max_age_days: 0
     - id: "hacker-news"
       name: "Hacker News"
       url: "https://hnrss.org/best"
@@ -332,12 +332,12 @@ rss:
     - id: "lwn"
       name: "LWN.net"
       url: "https://lwn.net/headlines/rss"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "lobsters"
       name: "lobste.rs"
       url: "https://lobste.rs/rss"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "jvns"
       name: "Julia Evans"
@@ -347,7 +347,7 @@ rss:
     - id: "cloudflare-blog"
       name: "Cloudflare Blog"
       url: "https://blog.cloudflare.com/rss/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "infoq-cn"
       name: "InfoQ 中文"
@@ -369,7 +369,7 @@ rss:
     - id: "krebs-on-security"
       name: "Krebs on Security"
       url: "https://krebsonsecurity.com/feed/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "schneier"
       name: "Bruce Schneier"
@@ -384,7 +384,7 @@ rss:
     - id: "troy-hunt"
       name: "Troy Hunt"
       url: "https://www.troyhunt.com/feed/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "bleepingcomputer"
       name: "BleepingComputer"
@@ -411,7 +411,7 @@ rss:
     - id: "huanqiukexue"
       name: "环球科学"
       url: "https://www.huanqiukexue.com/?feed=rss2"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "nasa"
       name: "NASA"
@@ -421,7 +421,7 @@ rss:
     - id: "dialogue-earth"
       name: "对话地球"
       url: "https://dialogue.earth/zh/feed/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
 
     # 文化·游戏·影像
@@ -438,59 +438,59 @@ rss:
     - id: "lithub"
       name: "Literary Hub"
       url: "https://lithub.com/feed/atom/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "dezeen"
       name: "Dezeen"
       url: "https://www.dezeen.com/feed/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "petapixel"
       name: "PetaPixel"
       url: "https://petapixel.com/feed/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "chinanews-culture"
       name: "中国新闻网 · 文化"
       url: "https://www.chinanews.com.cn/rss/culture.xml"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "nyt-books"
       name: "NYT · Books"
       url: "https://rss.nytimes.com/services/xml/rss/nyt/Books.xml"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "eurogamer"
       name: "Eurogamer"
       url: "https://www.eurogamer.net/feed"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "variety"
       name: "Variety"
       url: "https://variety.com/feed/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "indiewire"
       name: "IndieWire"
       url: "https://www.indiewire.com/feed/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "bbc-sport"
       name: "BBC Sport"
       url: "https://feeds.bbci.co.uk/sport/rss.xml"
-      enabled: true
+      enabled: false
       # max_age_days: 0
 
     # 生活·消费·健康
     - id: "atlas-obscura"
       name: "Atlas Obscura"
       url: "https://news.google.com/rss/search?q=site:atlasobscura.com&hl=en-US&gl=US&ceid=US:en"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "stat-news"
       name: "STAT News"
       url: "https://www.statnews.com/feed/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "electrek"
       name: "Electrek"
@@ -500,17 +500,17 @@ rss:
     - id: "toodaylab"
       name: "理想生活实验室"
       url: "https://www.toodaylab.com/feed"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "eater"
       name: "Eater"
       url: "https://www.eater.com/rss/index.xml"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "insideevs"
       name: "InsideEVs"
       url: "https://insideevs.com/rss/articles/all/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
 
     # 行业·学习·数据
@@ -522,12 +522,12 @@ rss:
     - id: "product-talk"
       name: "Product Talk"
       url: "https://www.producttalk.org/rss/"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "flowingdata"
       name: "FlowingData"
       url: "https://flowingdata.com/feed"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "visual-capitalist"
       name: "Visual Capitalist"
@@ -537,12 +537,12 @@ rss:
     - id: "jiemodui"
       name: "芥末堆"
       url: "https://www.jiemodui.com/rss.xml"
-      enabled: true
+      enabled: false
       # max_age_days: 0
     - id: "edsurge"
       name: "EdSurge"
       url: "https://www.edsurge.com/articles_rss"
-      enabled: true
+      enabled: false
       # max_age_days: 0
 
     # 个人博客·社区
@@ -555,27 +555,27 @@ rss:
       name: "土木坛子"
       url: "https://tumutanzi.com/feed"
       enabled: true
-      max_age_days: 0
+      # max_age_days: 0
     - id: "zhheo"
       name: "张洪Heo"
       url: "https://blog.zhheo.com/rss.xml"
       enabled: true
-      max_age_days: 0
+      # max_age_days: 0
     - id: "cheshirex"
       name: "柴郡猫"
       url: "https://www.cheshirex.com/feed"
       enabled: true
-      max_age_days: 0
+      # max_age_days: 0
     - id: "ygpy"
       name: "一个朋友"
       url: "https://rsshub.gujiakai.top/telegram/channel/ygpy_net"
       enabled: true
-      max_age_days: 0
+      # max_age_days: 0
     - id: "laoda"
       name: "我不是咕咕鸽"
       url: "https://blog.laoda.de/rss.xml"
       enabled: true
-      max_age_days: 0
+      # max_age_days: 0
 
       
 # ===============================================================
@@ -888,7 +888,7 @@ ai:
 # 9. AI 分析功能（模型配置见上方 ai 段）
 # ===============================================================
 ai_analysis:
-  enabled: false                     # 是否启用 AI 分析（true=启用, false=关闭）—— 总开关
+  enabled: true                     # 是否启用 AI 分析（true=启用, false=关闭）—— 总开关
                                     # 开启 schedule 后此项仍为总开关：false=永远不分析，true=由调度控制
 
   language: "Chinese"               # 分析报告语言（如 "English", "Korean", "法语"）
