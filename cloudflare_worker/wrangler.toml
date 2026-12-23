@@ -1,0 +1,19 @@
+name = "trendradar-cron"
+main = "src/index.js"
+compatibility_date = "2026-12-08"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[triggers]
+# Exact 30-minute cron on Cloudflare edge (<1ms CPU, 1 subrequest -> 100% Free Tier!)
+crons = ["*/30 * * * *"]
+
+[vars]
+GH_OWNER = "conice"
+GH_REPO = "TrendRadar"
+GH_WORKFLOW = "crawler.yml"
+GH_REF = "master"

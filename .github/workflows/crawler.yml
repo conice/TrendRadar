@@ -1,21 +1,21 @@
 name: Get Hot News
 
 on:
-  schedule:
+  # schedule:
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     # ⚠️ 试用版说明 / Trial Mode
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     #
     # 🔄 运行机制 / How it works:
-    #    - 每个周期为 7 天，届时自动停止
-    #    - 运行 "Check In" 会重置周期（重新开始 7 天倒计时，而非累加）
-    #    - Each cycle is 7 days, then auto-stops
-    #    - "Check In" resets the cycle (restarts 7-day countdown, not cumulative)
+    #    - 每个周期为 30 天，届时自动停止
+    #    - 运行 "Check In" 会重置周期（重新开始 30 天倒计时，而非累加）
+    #    - Each cycle is 30 days, then auto-stops
+    #    - "Check In" resets the cycle (restarts 30-day countdown, not cumulative)
     #
     # 💡 设计初衷 / Why this design:
-    #    如果 7 天都忘了签到，或许这些资讯对你来说并非刚需
+    #    如果 30 天都忘了签到，或许这些资讯对你来说并非刚需
     #    适时的暂停，能帮你从信息流中抽离，给大脑留出喘息的空间
-    #    If you forget for 7 days, maybe you don't really need it
+    #    If you forget for 30 days, maybe you don't really need it
     #    A timely pause helps you detach from the stream and gives your mind space
     #
     # 🙏 珍惜资源 / Respect shared resources:
@@ -35,13 +35,13 @@ on:
     #   "15 * * * *"     → 每小时第15分钟 / minute 15 every hour
     #   "30 0-14 * * *"  → 北京时间 8:00-22:00 每小时第30分钟 / Beijing 8am-10pm
     #
-    - cron: "33 * * * *"
+    # - cron: "33 * * * *"
 
   workflow_dispatch:
 
 concurrency:
   group: crawler-${{ github.ref_name }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -79,7 +79,7 @@ jobs:
             CURRENT_TIMESTAMP=$(date +%s)
             FIRST_RUN_TIMESTAMP=$(date -d "$FIRST_RUN_DATE" +%s)
             DIFF_SECONDS=$((CURRENT_TIMESTAMP - FIRST_RUN_TIMESTAMP))
-            LIMIT_SECONDS=604800
+            LIMIT_SECONDS=2592000
 
             if [ $DIFF_SECONDS -gt $LIMIT_SECONDS ]; then
               echo "⚠️ 试用期已结束，请运行 'Check In' 签到续期"
@@ -133,6 +133,30 @@ jobs:
             exit 1
           fi
 
+      # --------------------------------------------------------------------------------
+      # 💾 DATABASE CACHE / 数据库缓存
+      # --------------------------------------------------------------------------------
+      # Actions cache 不是增量上传，而是按唯一 key 保存整包快照：
+      #   1. 先清空工作区自带的 output/*/*.db 样例数据，避免被当成真实历史
+      #   2. 按前缀恢复最近一次缓存到 output/（SQLite 在此基础上继续写入）
+      #   3. 用 run_id + run_attempt 作为新 key 保存，避免同 key 不可覆盖的问题
+      # 注意：缓存 7 天未访问会被清理，仓库总缓存上限 10GB，不能当长期归档。
+      # --------------------------------------------------------------------------------
+      - name: Clear workspace database files
+        if: success()
+        run: |
+          find output -type f \( -name '*.db' -o -name '*.db-*' \) -delete 2>/dev/null || true
+
+      - name: Restore database cache
+        id: db_cache_restore
+        if: success()
+        uses: actions/cache/restore@v4
+        with:
+          path: output/**/*.db
+          key: db-cache-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            db-cache-v1-${{ github.ref_name }}-
+
       - name: Run crawler
         if: success()
         env:
@@ -168,6 +192,13 @@ jobs:
           S3_REGION: ${{ secrets.S3_REGION }}
           GITHUB_ACTIONS: true
         run: uv run python -m trendradar
+
+      - name: Save database cache
+        if: always() && steps.db_cache_restore.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: output/**/*.db
+          key: db-cache-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       # --------------------------------------------------------------------------------
       # ☁️ CLOUDFLARE PAGES DEPLOY / 部署到 Cloudflare Pages（可选）
